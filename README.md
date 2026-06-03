@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.png" alt="The AI Stack: From Silicon to Served Tokens — sand to a served token" width="100%">
+
 # The AI Stack: From Silicon to Served Tokens
 
 **The complete AI stack explained — semiconductor physics, fabs, GPUs, datacenters, training, and inference, with sources.**
