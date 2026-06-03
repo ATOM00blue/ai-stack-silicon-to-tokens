@@ -1,0 +1,33 @@
+# Raw fetched sources — cited & linked, never redistributed (see CONVENTIONS.md)
+**/raw/
+
+# Map-reduce build artifacts & per-topic scratch logs
+**/digests/
+**/_scout.json
+**/_fetch_failures.md
+**/_fetch_failures-*.md
+**/_verify.md
+_ledger/domains/
+
+# Internal build ledger (local absolute paths / orchestration notes)
+_ledger/sources.jsonl
+_ledger/campaign.md
+_ledger/progress.md
+_ledger/gapfill-report.md
+_ledger/_video_cache/
+
+# Stale planning docs (superseded by MASTER-INDEX.md)
+TOPIC-MAP.md
+TOPIC-MAP-PHASE2.md
+
+# Private / out-of-scope
+DESIGN.md
+_build/
+
+# Obsidian per-user workspace
+.obsidian/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.tmp

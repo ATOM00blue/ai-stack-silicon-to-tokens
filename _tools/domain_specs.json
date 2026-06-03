@@ -1,0 +1,161 @@
+{
+  "_note": "Canonical spec for every domain/topic. Each domain is launched as one workflow (args = that domain object). 'scope' guides the SCOUT agent's searches. D01.02 already done in pilot.",
+  "domains": [
+    {
+      "domainId": "D01", "domainDir": "D01-physics-materials", "domainTitle": "Physics & Materials",
+      "topics": [
+        { "id": "D01.01", "title": "Semiconductors & silicon", "dir": "D01.01-semiconductors", "scope": "what a semiconductor is; silicon crystal & covalent bonds; valence/conduction bands & band gap; intrinsic vs extrinsic; doping (donors/acceptors); n-type & p-type; electrons & holes; carrier concentration & mobility; the PN junction, depletion region, and diode behavior" },
+        { "id": "D01.02", "title": "The transistor (MOSFET/CMOS)", "dir": "D01.02-transistor", "scope": "DONE IN PILOT - skip", "done": true },
+        { "id": "D01.03", "title": "Logic from transistors", "dir": "D01.03-logic-from-transistors", "scope": "building NOT/NAND/NOR/AND/OR gates from CMOS transistors; truth tables; combining gates into half/full adders, multiplexers; latches & flip-flops; registers, counters; the ALU; how Boolean logic becomes computation" },
+        { "id": "D01.04", "title": "Power & heat basics", "dir": "D01.04-power-and-heat", "scope": "dynamic switching power P=CV^2f; static/leakage power; short-circuit power; voltage-frequency relationship; dynamic voltage & frequency scaling; why transistors dissipate heat; power density & the power wall; thermal design power (TDP); basic heat transfer" },
+        { "id": "D01.05", "title": "Scaling (Moore/Dennard/FinFET/GAA)", "dir": "D01.05-scaling", "scope": "Moore's Law; Dennard scaling and why it ended (~2005); Koomey's law; process node naming; transistor density; planar -> FinFET -> gate-all-around (nanosheet/nanoribbon); short-channel effects driving geometry change; the end of easy scaling" }
+      ]
+    },
+    {
+      "domainId": "D02", "domainDir": "D02-fabrication", "domainTitle": "Chip Fabrication",
+      "topics": [
+        { "id": "D02.01", "title": "Sand to wafer", "dir": "D02.01-sand-to-wafer", "scope": "metallurgical-grade silicon from quartz/sand; Siemens process to polysilicon; Czochralski crystal growth; the boule/ingot; wafer slicing/lapping/polishing; epitaxy; wafer sizes (200/300mm); wafer flatness & purity" },
+        { "id": "D02.02", "title": "Photolithography & EUV", "dir": "D02.02-litho-euv", "scope": "photolithography steps; photoresist; masks/reticles; projection optics; deep-UV (193nm immersion); extreme-UV (13.5nm) EUV; ASML; tin-plasma light source; numerical aperture & High-NA; multipatterning; overlay/alignment" },
+        { "id": "D02.03", "title": "Etch / deposition / implant / CMP", "dir": "D02.03-etch-dep-implant-cmp", "scope": "thin-film deposition (CVD, PVD, ALD, epitaxy); dry/plasma etching vs wet etch; ion implantation & doping; annealing; chemical-mechanical planarization (CMP); the layer-by-layer build; damascene copper interconnect" },
+        { "id": "D02.04", "title": "Process nodes", "dir": "D02.04-process-nodes", "scope": "what '5nm/3nm/2nm' really means today (marketing vs physical gate length); transistor density per mm^2; gate pitch & metal pitch; node naming history; PPA (power-performance-area); TSMC/Intel/Samsung node comparison" },
+        { "id": "D02.05", "title": "Yield, defects, binning", "dir": "D02.05-yield-defects-binning", "scope": "wafer yield; defect density & killer defects; die yield models; particle contamination; cleanrooms (ISO classes); metrology & inspection; wafer test/probe; speed binning; redundancy; the economics of yield" },
+        { "id": "D02.06", "title": "Foundries & the industry", "dir": "D02.06-foundries-industry", "scope": "fabless vs IDM vs foundry model; TSMC, Samsung Foundry, Intel Foundry, GlobalFoundries; the pure-play foundry; fab capex (~$20B+ fabs); the semiconductor supply chain; capacity & allocation" }
+      ]
+    },
+    {
+      "domainId": "D03", "domainDir": "D03-packaging-memory", "domainTitle": "Packaging & Memory",
+      "topics": [
+        { "id": "D03.01", "title": "Advanced packaging", "dir": "D03.01-advanced-packaging", "scope": "IC packaging basics; flip-chip; wire bond; 2.5D vs 3D integration; silicon interposer; TSMC CoWoS (chip-on-wafer-on-substrate); Intel EMIB/Foveros; chiplets & disaggregation; hybrid bonding; why packaging now limits AI chips" },
+        { "id": "D03.02", "title": "HBM & memory stacking", "dir": "D03.02-hbm-memory-stacking", "scope": "high-bandwidth memory (HBM/HBM2e/HBM3/HBM3e); 3D-stacked DRAM dies; through-silicon vias (TSVs); memory bandwidth vs capacity; the memory wall; HBM vs GDDR; base/logic die; SK Hynix/Samsung/Micron HBM" },
+        { "id": "D03.03", "title": "Substrates & interposers", "dir": "D03.03-substrates-interposers", "scope": "package substrate (ABF/organic); silicon interposer vs RDL fan-out; redistribution layers; bumps/microbumps/C4; substrate warpage & thermal; the substrate supply constraint" }
+      ]
+    },
+    {
+      "domainId": "D04", "domainDir": "D04-compute-chip", "domainTitle": "The Compute Chip",
+      "topics": [
+        { "id": "D04.01", "title": "CPU vs GPU vs ASIC", "dir": "D04.01-cpu-gpu-asic", "scope": "von Neumann architecture; instruction pipeline; latency-optimized CPU vs throughput-optimized GPU; SIMD vs SIMT; MIMD; dataflow & systolic arrays; ASIC vs FPGA vs GPU tradeoffs; why GPUs suit deep learning" },
+        { "id": "D04.02", "title": "GPU internals", "dir": "D04.02-gpu-internals", "scope": "NVIDIA GPU architecture (Hopper H100/H200, Blackwell B200); streaming multiprocessors (SM); CUDA cores; Tensor Cores; warps & threads; register file; shared memory/L1/L2; HBM; the memory hierarchy; occupancy; the GPU execution model" },
+        { "id": "D04.03", "title": "TPU internals", "dir": "D04.03-tpu-internals", "scope": "Google TPU (v4/v5e/v5p/v6 Trillium); the matrix-multiply unit (MXU); systolic array dataflow; why systolic arrays are efficient for matmul; on-chip SRAM/VMEM; TPU pods; bfloat16 origin; domain-specific architecture" },
+        { "id": "D04.04", "title": "Other accelerators", "dir": "D04.04-other-accelerators", "scope": "AWS Trainium & Inferentia; Cerebras wafer-scale engine; Groq LPU; Graphcore IPU; SambaNova; Tenstorrent; AMD Instinct MI300; Intel Gaudi; their architectural philosophies & tradeoffs" },
+        { "id": "D04.05", "title": "Number formats & precision", "dir": "D04.05-number-formats", "scope": "floating point (sign/exponent/mantissa); FP32/FP16/BF16; FP8 (E4M3/E5M2); FP4; INT8/INT4; why low precision works for neural nets; dynamic range vs precision; quantization basics; mixed precision; microscaling (MX) formats" },
+        { "id": "D04.06", "title": "On-chip memory & bandwidth", "dir": "D04.06-memory-bandwidth", "scope": "registers vs SRAM vs DRAM vs HBM; arithmetic intensity & the roofline model; the memory/bandwidth wall; why models are memory-bound; cache hierarchy; the energy cost of data movement" }
+      ]
+    },
+    {
+      "domainId": "D05", "domainDir": "D05-server-node", "domainTitle": "Server / Node",
+      "topics": [
+        { "id": "D05.01", "title": "The node", "dir": "D05.01-the-node", "scope": "an AI server/node; NVIDIA DGX & HGX boards; 8-GPU baseboard; SXM vs PCIe GPUs; the GPU tray; motherboard; why 8 GPUs; OAM/UBB open standards" },
+        { "id": "D05.02", "title": "NVLink & NVSwitch", "dir": "D05.02-nvlink-nvswitch", "scope": "NVLink GPU-to-GPU interconnect; NVSwitch; NVLink bandwidth/generations; the NVLink domain (scale-up); all-to-all GPU connectivity within a node; NVLink vs PCIe bandwidth" },
+        { "id": "D05.03", "title": "Host CPU & memory", "dir": "D05.03-host-cpu-memory", "scope": "host CPU role (NVIDIA Grace, AMD EPYC, Intel Xeon); Grace-Hopper superchip; system RAM/DDR; PCIe generations & lanes; CXL (compute express link) memory pooling; the CPU-GPU data path" },
+        { "id": "D05.04", "title": "NICs & DPUs", "dir": "D05.04-nics-dpus", "scope": "network interface cards; SmartNICs; DPUs (NVIDIA BlueField); RDMA offload; GPUDirect RDMA; RoCE; the NIC-per-GPU rail design; offloading networking from the CPU" },
+        { "id": "D05.05", "title": "Board power delivery", "dir": "D05.05-board-power-delivery", "scope": "voltage regulator modules (VRMs); multiphase buck converters; power stages; delivering ~700-1000W to a GPU; point-of-load regulation; 48V vs 12V board distribution; power integrity" }
+      ]
+    },
+    {
+      "domainId": "D06", "domainDir": "D06-rack-cluster-network", "domainTitle": "Rack / Cluster / Network",
+      "topics": [
+        { "id": "D06.01", "title": "Racks & rack-scale", "dir": "D06.01-racks-rackscale", "scope": "the server rack (42U etc.); rack power density (~10kW to 100kW+); NVIDIA GB200 NVL72 rack-scale system; busbar; rack-level liquid cooling; the rack as the new unit of compute" },
+        { "id": "D06.02", "title": "Network topology", "dir": "D06.02-network-topology", "scope": "datacenter network topology; Clos/fat-tree networks; spine-leaf; non-blocking fat-tree; rail-optimized topology for GPUs; oversubscription; dragonfly; the AI training fabric vs traditional DC network" },
+        { "id": "D06.03", "title": "InfiniBand vs Ethernet", "dir": "D06.03-infiniband-ethernet", "scope": "InfiniBand (NDR 400G, XDR 800G); RDMA; RoCEv2; Ethernet for AI (Ultra Ethernet); lossless networking; PFC/ECN congestion control; NVIDIA Quantum InfiniBand vs Spectrum Ethernet; switch ASICs" },
+        { "id": "D06.04", "title": "Collectives & RDMA", "dir": "D06.04-collectives-rdma", "scope": "collective communication (all-reduce, all-gather, reduce-scatter, broadcast); ring vs tree all-reduce; NCCL (NVIDIA Collective Communications Library); RDMA & zero-copy; why collectives dominate training communication" },
+        { "id": "D06.05", "title": "Optical interconnect", "dir": "D06.05-optical-interconnect", "scope": "optical transceivers (QSFP/OSFP); 800G/1.6T optics; fiber vs copper (DAC) reach; pluggable optics; co-packaged optics (CPO); silicon photonics; linear-drive (LPO); optical circuit switching; the power cost of optics" },
+        { "id": "D06.06", "title": "Scale-up vs scale-out", "dir": "D06.06-scaleup-scaleout", "scope": "scale-up (tightly-coupled NVLink domain, shared fast interconnect) vs scale-out (loosely-coupled InfiniBand/Ethernet across nodes); why both exist; the bandwidth hierarchy; implications for parallelism strategy" }
+      ]
+    },
+    {
+      "domainId": "D07", "domainDir": "D07-power-energy", "domainTitle": "Power & Energy",
+      "topics": [
+        { "id": "D07.01", "title": "The grid", "dir": "D07.01-the-grid", "scope": "electric grid structure: generation, transmission (high-voltage long-distance), distribution; substations & transformers; AC frequency (50/60Hz); grid balancing & load; interconnection queues; why datacenters strain the grid; behind-the-meter generation" },
+        { "id": "D07.02", "title": "Electromagnetic induction", "dir": "D07.02-induction-generators", "scope": "Faraday's law of induction; how spinning a magnet in a coil generates electricity; the AC generator/alternator; stator & rotor; three-phase power; electromotive force; why almost all generation is a spinning turbine + generator" },
+        { "id": "D07.03", "title": "Steam turbines (thermal)", "dir": "D07.03-steam-turbines", "scope": "the Rankine/steam cycle; boiling water to high-pressure steam; the steam turbine; condenser; how coal/gas/nuclear plants all just make heat to boil water; thermal efficiency; why ~2/3 of heat is wasted" },
+        { "id": "D07.04", "title": "Gas turbines / jet engines", "dir": "D07.04-gas-turbines", "scope": "the Brayton cycle; gas turbine = stationary jet engine; compressor-combustor-turbine; combined-cycle gas plants (gas + steam turbine, ~60% efficiency); peaker plants; on-site gas turbines for datacenters" },
+        { "id": "D07.05", "title": "Nuclear & SMRs", "dir": "D07.05-nuclear-smr", "scope": "nuclear fission; chain reaction; reactor core/fuel/moderator/control rods; the reactor just makes heat -> steam; pressurized vs boiling water reactors; small modular reactors (SMRs); AI-datacenter nuclear deals; nuclear for 24/7 clean baseload" },
+        { "id": "D07.06", "title": "Renewables & storage", "dir": "D07.06-renewables-storage", "scope": "hydroelectric (water spins turbine); wind turbines; solar PV (photovoltaic effect, DC->AC inverters); intermittency; grid-scale battery storage (lithium-ion BESS); pumped hydro; why datacenters sign renewable PPAs" },
+        { "id": "D07.07", "title": "Datacenter power chain", "dir": "D07.07-dc-power-chain", "scope": "datacenter electrical distribution: utility substation, medium-voltage, transformers, switchgear, busways, power distribution units (PDU), remote power panels, rack PDUs, rectifiers, 48V DC distribution; the path from grid to chip" },
+        { "id": "D07.08", "title": "Backup & efficiency", "dir": "D07.08-backup-efficiency", "scope": "uninterruptible power supply (UPS); battery vs flywheel UPS; diesel/gas generators; automatic transfer switch; N+1/2N power redundancy; Power Usage Effectiveness (PUE); power capping; energy efficiency" }
+      ]
+    },
+    {
+      "domainId": "D08", "domainDir": "D08-cooling", "domainTitle": "Cooling",
+      "topics": [
+        { "id": "D08.01", "title": "Air cooling", "dir": "D08.01-air-cooling", "scope": "air cooling in datacenters; CRAC vs CRAH units; hot-aisle/cold-aisle containment; raised-floor plenum; airflow management; heat sinks & fans; the limits of air (~20-40kW/rack)" },
+        { "id": "D08.02", "title": "Direct-to-chip liquid", "dir": "D08.02-direct-to-chip", "scope": "direct-to-chip liquid cooling; cold plates on GPUs/CPUs; single-phase water/glycol loops; quick-disconnects; manifolds; why liquid is needed above ~50kW/rack; warm-water cooling" },
+        { "id": "D08.03", "title": "Immersion cooling", "dir": "D08.03-immersion", "scope": "immersion cooling; single-phase (dielectric fluid) vs two-phase (boiling/condensing); immersion tanks; dielectric fluids; pros/cons; maintenance; density advantages" },
+        { "id": "D08.04", "title": "Facility cooling loop", "dir": "D08.04-facility-loop", "scope": "coolant distribution units (CDU); primary/secondary loops; facility water; chillers (vapor-compression); cooling towers (evaporative); dry coolers; free cooling/economizers; heat rejection; heat reuse/district heating" },
+        { "id": "D08.05", "title": "Water use & sustainability", "dir": "D08.05-water-sustainability", "scope": "datacenter water usage; Water Usage Effectiveness (WUE); evaporative cooling water consumption; the water-sourcing controversy; closed-loop vs open-loop; sustainability concerns; the water vs power tradeoff" },
+        { "id": "D08.06", "title": "Why AI forced liquid", "dir": "D08.06-why-liquid", "scope": "thermal design power growth (GPU ~700W -> 1000W+, rack 10 -> 120kW+); heat flux density; why air cooling ran out; the air->liquid transition; the thermodynamics of the shift" }
+      ]
+    },
+    {
+      "domainId": "D09", "domainDir": "D09-facility", "domainTitle": "The Facility",
+      "topics": [
+        { "id": "D09.01", "title": "Datacenter anatomy", "dir": "D09.01-anatomy", "scope": "datacenter physical anatomy; white space vs gray space; data hall; raised floors; building shell; mechanical/electrical yards; meet-me room; structured cabling; the scale of a hyperscale building" },
+        { "id": "D09.02", "title": "Redundancy & tiers", "dir": "D09.02-redundancy-tiers", "scope": "Uptime Institute Tier I-IV; N / N+1 / 2N / 2N+1 redundancy; concurrent maintainability; fault tolerance; availability (the nines); redundancy in power & cooling; eliminating single points of failure" },
+        { "id": "D09.03", "title": "Fire, structural, BMS/DCIM", "dir": "D09.03-fire-structural-bms", "scope": "datacenter fire detection (VESDA); suppression (clean-agent, inert gas, pre-action sprinkler); structural & seismic design; building management systems (BMS); DCIM (datacenter infrastructure management); monitoring & sensors" },
+        { "id": "D09.04", "title": "Security", "dir": "D09.04-security", "scope": "physical security (mantraps, biometric access, fencing, cameras, guards); tiered access zones; cybersecurity for DC infrastructure; supply-chain security; hardware tampering; compliance (SOC2, ISO27001)" },
+        { "id": "D09.05", "title": "Site selection", "dir": "D09.05-site-selection", "scope": "datacenter site selection: power availability & cost; fiber/network proximity; water access; climate (free cooling); land; latency to users; tax incentives; permitting & community; grid interconnection lead times" },
+        { "id": "D09.06", "title": "Hyperscale & modular", "dir": "D09.06-hyperscale-modular", "scope": "hyperscale datacenter campuses; the hyperscalers (AWS/Azure/Google/Meta); modular/prefabricated datacenters; the AI gigawatt-campus trend (Stargate etc.); build speed; standardization; the datacenter as a product" }
+      ]
+    },
+    {
+      "domainId": "D10", "domainDir": "D10-low-level-software", "domainTitle": "Low-Level Software",
+      "topics": [
+        { "id": "D10.01", "title": "Firmware", "dir": "D10.01-firmware", "scope": "firmware; BIOS/UEFI boot; the boot process; baseboard management controller (BMC); IPMI/Redfish; out-of-band management; firmware for GPUs/NICs; secure boot; the lowest software layer" },
+        { "id": "D10.02", "title": "GPU drivers", "dir": "D10.02-gpu-drivers", "scope": "GPU device drivers; the NVIDIA driver stack; kernel-mode vs user-mode driver; GPU kernel modules; how the OS talks to the GPU; driver/CUDA version compatibility; the GPU as a PCIe device" },
+        { "id": "D10.03", "title": "CUDA / ROCm", "dir": "D10.03-cuda-rocm", "scope": "the CUDA programming model; kernels/threads/blocks/grids; the GPU execution & memory model; streams; AMD ROCm/HIP; Intel oneAPI/SYCL; OpenCL; why CUDA is a moat; the host-device pattern" },
+        { "id": "D10.04", "title": "Math & comm libraries", "dir": "D10.04-math-comm-libs", "scope": "cuDNN (deep learning primitives); cuBLAS (linear algebra); CUTLASS; the matmul/GEMM library; NCCL (collectives); how frameworks call optimized kernels; vendor libraries vs custom kernels" },
+        { "id": "D10.05", "title": "Kernels & compilers", "dir": "D10.05-kernels-compilers", "scope": "GPU compute kernels; GEMM (matrix multiply) optimization; FlashAttention (IO-aware attention kernel); kernel fusion; the compiler stack (nvcc, LLVM, PTX); XLA; OpenAI Triton; torch.compile; Mojo; autotuning" },
+        { "id": "D10.06", "title": "OS, containers, orchestration", "dir": "D10.06-os-containers-orchestration", "scope": "Linux for compute nodes; processes & scheduling; containers (Docker/OCI); Kubernetes for GPUs; the GPU operator; Slurm HPC scheduler; Ray; job scheduling/queueing; gang scheduling for distributed jobs" },
+        { "id": "D10.07", "title": "Storage & checkpointing", "dir": "D10.07-storage-checkpointing", "scope": "parallel/distributed file systems (Lustre, GPFS/Spectrum Scale, WekaFS, VAST); object storage (S3); the data-loading pipeline; checkpoint writing at scale; checkpoint frequency vs failure rate; storage bandwidth for training" }
+      ]
+    },
+    {
+      "domainId": "D11", "domainDir": "D11-data", "domainTitle": "Data",
+      "topics": [
+        { "id": "D11.01", "title": "Data sources", "dir": "D11.01-sources", "scope": "pretraining data sources: web crawl (Common Crawl), Wikipedia, books, code (GitHub), scientific papers, curated datasets; the role of data scale; data provenance; multilingual/multimodal data" },
+        { "id": "D11.02", "title": "Cleaning, dedup, filtering", "dir": "D11.02-cleaning-dedup-filtering", "scope": "data cleaning pipeline; deduplication (exact & fuzzy/MinHash); quality filtering; classifier-based filtering; removing boilerplate/PII/toxic content; language identification; data quality's impact on model quality" },
+        { "id": "D11.03", "title": "Tokenization", "dir": "D11.03-tokenization", "scope": "tokenization; byte-pair encoding (BPE); WordPiece; SentencePiece; byte-level BPE; the vocabulary; subword units; how text becomes token IDs; tokenizer training; tokens vs words; context-length implications" },
+        { "id": "D11.04", "title": "Data mixing & curriculum", "dir": "D11.04-mixing-curriculum", "scope": "data mixture/weighting across domains; upsampling/downsampling sources; curriculum learning; data ordering; epochs vs single-pass; the role of code/math data; mixture optimization" },
+        { "id": "D11.05", "title": "Synthetic data", "dir": "D11.05-synthetic-data", "scope": "synthetic data generation; model-generated training data; distillation data; self-instruct; the role of synthetic data in modern training; quality control; model-collapse concerns" },
+        { "id": "D11.06", "title": "Human labeling & RLHF data", "dir": "D11.06-labeling-rlhf-data", "scope": "human annotation; instruction-tuning datasets; preference data for RLHF (comparisons/rankings); the data-labeling workforce; annotation guidelines; inter-annotator agreement; red-teaming data" },
+        { "id": "D11.07", "title": "Legal & licensing", "dir": "D11.07-legal-licensing", "scope": "data licensing & copyright; fair-use debates; the NYT/authors lawsuits; opt-out (robots.txt); licensed-data deals; PII & privacy (GDPR); the legal landscape of training data" }
+      ]
+    },
+    {
+      "domainId": "D12", "domainDir": "D12-training", "domainTitle": "Training",
+      "topics": [
+        { "id": "D12.01", "title": "The training loop", "dir": "D12.01-training-loop", "scope": "the neural-network training loop; forward pass; loss function (cross-entropy); backpropagation; gradients; optimizers (SGD, Adam/AdamW); learning-rate schedules; weight updates; epochs/steps/batches; gradient-descent intuition" },
+        { "id": "D12.02", "title": "Transformer & attention", "dir": "D12.02-transformer-attention", "scope": "the Transformer architecture; self-attention (query/key/value); multi-head attention; positional encodings (RoPE); feed-forward layers; residual connections & layernorm; the decoder-only LLM; why attention scales" },
+        { "id": "D12.03", "title": "Mixture of Experts", "dir": "D12.03-moe", "scope": "Mixture of Experts (MoE); sparse vs dense models; expert routing/gating; top-k routing; load balancing; why MoE gives more parameters at constant compute; MoE in frontier models; expert parallelism" },
+        { "id": "D12.04", "title": "Distributed parallelism", "dir": "D12.04-distributed-parallelism", "scope": "distributed-training parallelism: data parallelism; tensor/model parallelism; pipeline parallelism; sequence/context parallelism; 3D parallelism; ZeRO/FSDP (sharded data parallel); gradient accumulation; the parallelism tradeoffs" },
+        { "id": "D12.05", "title": "Frameworks", "dir": "D12.05-frameworks", "scope": "deep-learning frameworks: PyTorch (eager, autograd, DDP/FSDP); JAX (functional, XLA, sharding); TensorFlow; Megatron-LM; DeepSpeed; the training software stack; distributed framework features" },
+        { "id": "D12.06", "title": "Scaling laws", "dir": "D12.06-scaling-laws", "scope": "neural scaling laws; Kaplan vs Chinchilla; compute-optimal training (tokens vs parameters); the loss-vs-compute power law; the emergent-abilities debate; how labs choose model size; FLOPs budgeting" },
+        { "id": "D12.07", "title": "Fault tolerance at scale", "dir": "D12.07-fault-tolerance", "scope": "failures during large-scale training (GPU failures, network, silent data corruption); checkpoint & restart; elastic/redundant training; straggler mitigation; the MTBF problem at 10k+ GPUs; training stability (loss spikes); why huge runs are hard" },
+        { "id": "D12.08", "title": "Post-training (SFT/RLHF/reasoning)", "dir": "D12.08-post-training", "scope": "post-training/alignment: supervised fine-tuning (SFT); RLHF (reward model + PPO); RLAIF; direct preference optimization (DPO); constitutional AI; reasoning RL (RLVR, verifiable rewards); instruction following; the pretrain->post-train pipeline" },
+        { "id": "D12.09", "title": "Evaluation & benchmarks", "dir": "D12.09-evaluation", "scope": "model evaluation; benchmarks (MMLU, GPQA, HumanEval, SWE-bench); held-out loss; eval harnesses; contamination; human eval & arenas (LMSYS); capability vs safety evals; the limits of benchmarks" }
+      ]
+    },
+    {
+      "domainId": "D13", "domainDir": "D13-serving-inference", "domainTitle": "Serving / Inference",
+      "topics": [
+        { "id": "D13.01", "title": "Inference engines", "dir": "D13.01-inference-engines", "scope": "LLM inference/serving engines: vLLM; NVIDIA TensorRT-LLM; Hugging Face TGI; SGLang; the inference server; model loading; how inference systems differ from training systems" },
+        { "id": "D13.02", "title": "KV cache", "dir": "D13.02-kv-cache", "scope": "the key-value (KV) cache; why autoregressive decoding caches K/V; prefill vs decode phases; KV-cache memory cost; PagedAttention (vLLM); the KV cache as the inference memory bottleneck; KV-cache quantization/offload" },
+        { "id": "D13.03", "title": "Batching & scheduling", "dir": "D13.03-batching-scheduling", "scope": "inference batching; static vs continuous (in-flight) batching; request scheduling; prefill-decode disaggregation; the throughput vs latency tradeoff; how batching raises GPU utilization" },
+        { "id": "D13.04", "title": "Speculative decoding", "dir": "D13.04-speculative-decoding", "scope": "speculative decoding (draft model + verify); Medusa/EAGLE; lookahead decoding; why it speeds decode; acceptance rate; other inference optimizations (prefix caching, chunked prefill)" },
+        { "id": "D13.05", "title": "Quantization for inference", "dir": "D13.05-quantization-inference", "scope": "post-training quantization for inference; INT8/FP8/INT4; weight-only vs weight+activation; GPTQ/AWQ; SmoothQuant; KV-cache quantization; the accuracy vs speed/memory tradeoff; why quantize for serving" },
+        { "id": "D13.06", "title": "Latency vs throughput", "dir": "D13.06-latency-throughput", "scope": "inference performance metrics: time-to-first-token (TTFT); inter-token latency (TPOT); tokens/sec; throughput vs latency; the inference roofline; memory-bound decode vs compute-bound prefill; SLAs" },
+        { "id": "D13.07", "title": "Autoscaling & multi-region", "dir": "D13.07-autoscaling-multiregion", "scope": "serving at scale: load balancing; autoscaling GPU fleets; multi-region deployment; request routing; cold starts; capacity planning; handling bursty demand; model replicas" },
+        { "id": "D13.08", "title": "The API / product layer", "dir": "D13.08-api-product-layer", "scope": "the LLM API/product layer; REST/streaming APIs; token-based billing; rate limits; the gateway; serving structured output/tool use; multi-tenancy; how a prompt becomes a served response end-to-end" },
+        { "id": "D13.09", "title": "Inference economics", "dir": "D13.09-inference-economics", "scope": "the economics of inference; cost per token/per query; GPU utilization & amortization; why inference is the dominant long-run cost; batch vs realtime pricing; the unit economics of AI products; capacity vs demand" }
+      ]
+    },
+    {
+      "domainId": "D14", "domainDir": "D14-industry-supply-economics", "domainTitle": "Industry, Supply Chain & Economics",
+      "topics": [
+        { "id": "D14.01", "title": "Supply chain & geopolitics", "dir": "D14.01-supply-chain-geopolitics", "scope": "the AI hardware supply chain: ASML (EUV monopoly) -> TSMC (leading-edge fab) -> NVIDIA (design) -> hyperscalers; the chip value chain; US export controls on China; CHIPS Act; Taiwan/geopolitical risk; rare materials; the chokepoints" },
+        { "id": "D14.02", "title": "Economics", "dir": "D14.02-economics", "scope": "AI datacenter economics: capex (GPUs, buildings, power); the cost of an H100/B200; cluster build costs ($billions); depreciation; GPU-cloud pricing; utilization; ROI debates; the AI capex boom; who profits" },
+        { "id": "D14.03", "title": "History & key players", "dir": "D14.03-history-players", "scope": "history of the AI compute buildout; GPU-computing origins; the deep-learning hardware timeline; key players (NVIDIA's rise, hyperscalers, AI labs, neoclouds like CoreWeave); Moore's-law era to AI era; major milestones" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Normalize line endings to LF in the repo (notes are plain markdown)
+* text=auto eol=lf
